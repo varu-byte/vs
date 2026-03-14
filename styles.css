@@ -1,0 +1,96 @@
+/* Scrollbar Customization for the Preview Pane */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+    border: 3px solid #f8fafc;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Ensure Academic Math Rendering is flawless */
+.katex-display {
+    margin: 2em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    color: #0f172a;
+    page-break-inside: avoid;
+}
+
+/* This aligns inline math perfectly with text */
+.katex {
+    font-size: 1.15em;
+    text-rendering: auto;
+}
+
+/* Base styling overrides for the prose content blockquotes */
+.prose blockquote {
+    border-left-width: 4px;
+    border-left-color: #6366f1;
+    /* indigo-500 */
+    color: #475569;
+    font-style: italic;
+    background: #f8fafc;
+    padding: 0.75em 1.25em;
+    border-radius: 0 0.5rem 0.5rem 0;
+    margin: 1.5em 0;
+}
+
+/* Fixes for html2pdf.js generation to prevent clipping */
+.html2canvas-container {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Print Specific */
+@media print {
+    body {
+        background: white;
+    }
+
+    main {
+        display: block !important;
+    }
+
+    .w-1\/2 {
+        width: 100% !important;
+    }
+
+    .border-r {
+        border-right: none !important;
+    }
+
+    .custom-scrollbar {
+        overflow: visible !important;
+    }
+
+    #preview-content {
+        box-shadow: none !important;
+        ring: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+/* Math Error boundary style */
+.prose span[style*="color:red"] {
+    background: #fef2f2;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #fca5a5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85em;
+}
